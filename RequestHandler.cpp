@@ -1,10 +1,14 @@
 #include "RequestHandler.h"
+#include "ServoController.h"
 
-void forward();
+/*void forward();
 void back();
 void turnLeft();
 void turnRight();
-void stop();
+void stop();*/
+
+RequestHandler::RequestHandler(ServoController& controller)
+    : servoController(controller) {}
 
 void RequestHandler::init()
 {
@@ -37,19 +41,19 @@ void RequestHandler::handle() {
     Serial.println(request);
 
     if (request.startsWith("GET /rover/forward ")) {
-      forward();
+      servoController.forward();
     }
     else if (request.startsWith("GET /rover/left ")) {
-      turnLeft();
+      servoController.turnLeft();
     }
     else if (request.startsWith("GET /rover/right ")) {
-      turnRight();
+      servoController.turnRight();
     }
     else if (request.startsWith("GET /rover/back ")) {
-      back();
+      servoController.back();
     }
     else if (request.startsWith("GET /rover/stop ")) {
-      stop();
+      servoController.stop();
     }
 
     client.println("HTTP/1.1 200 OK");
