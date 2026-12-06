@@ -29,6 +29,5 @@ void ServoController::forward () {
     leftServo.attach(leftPin);
     rightServo.attach(rightPin);
 
-    leftServo.writeMicroseconds(1500);
-    rightServo.writeMicroseconds(1500);
+    stop();
   }
